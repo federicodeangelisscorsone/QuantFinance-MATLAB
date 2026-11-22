@@ -27,6 +27,10 @@ HoldingWindows is a function that, given a vector of rebalancing dates t, return
 The left end is open because the portfolio is rebalanced at the close of t(k), so each day belongs to one period only.\
 It can be used with the end dates from "RollingWindow" to extract the out-of-sample returns of each period from a timetable: TT(CellRW{k},:).
 
+### AssetReturnsBetweenDatesArray (MATLAB)
+AssetReturnsBetweenDatesArray is a function that, given a timetable of prices and a cell array of timeranges (e.g. the output of "HoldingWindows"), computes the return of each asset within each timerange, from the first to the last price inside it.\
+It returns a timetable with one row per timerange, dated at the last day of the period.
+
 # Analysis ⌨️
 
 ### StationarityTests (MATLAB)
