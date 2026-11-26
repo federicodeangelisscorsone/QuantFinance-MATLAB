@@ -14,8 +14,9 @@ arguments (Output)
     t2 datetime
 end
 
-% final datetime
-t2 = t1+calmonths(m);
+% final datetime: we take the ending of the month as reference
+t2=dateshift(t1+calmonths(m),"end","month");
+% time range
 rw = timerange(t1,t2,"closed");
 
 end

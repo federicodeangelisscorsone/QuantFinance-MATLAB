@@ -1,7 +1,7 @@
 function [SelectedReturns] = AssetReturnsBetweenDatesArray(Prices,CellRW)
 %   "AssetReturnsBetweenDatesArray" is a function that computes the returns
 %   between a set of specific timeranges. This function is considered to be
-%   working with HoldingWindows from the same function library. The
+%   working with the function "HoldingWindows" from the same library. The
 %   intuition is computing the return within the holding period.
 %   
 %   INPUT 

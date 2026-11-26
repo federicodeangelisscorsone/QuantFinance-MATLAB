@@ -56,6 +56,10 @@ The second return definition must be in the same units as the returns of the fir
 It uses the built-in solvers "quadprog" and "linprog" and returns the weights of each frontier portfolio.\
 See the paper "Mixing Momentum and Value Strategies in Portfolio Optimization" (De Angelis Scorsone F., in preparation).
 
+### PortfolioEW (MATLAB)
+PortfolioEW is a function that returns the weights 1/N of an equally weighted portfolio of the N assets in a timetable of prices.\
+Its inputs (current weights, prices) follow the rebalancing-function format of the "backtestStrategy" / "backtestEngine" tools of the MATLAB Financial Toolbox, so it can be used there directly.
+
 # Work in progress 🚧
 
 The following functions are work in progress: Backtesting, PortfolioConcentration and PortfolioRiskReturnMetrics.
