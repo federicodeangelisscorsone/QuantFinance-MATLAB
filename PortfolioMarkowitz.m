@@ -10,13 +10,13 @@ function [X] = PortfolioMarkowitz(Prices,MinInvestment,MaxInvestment,ReturnLevel
 %
 % For P = 10 target values of M*x, equally spaced between the
 % minimum-variance portfolio and the maximum-M portfolio, it solves
-%     min x'*Sigma*x   s.t.  M*x = target,  0.99 <= sum(x) <= 1,
-%                            min_inv <= x_i <= 1.
+%     min x'*Sigma*x   s.t.  M*x = target,  sum(x) = 1,
+%                            MinInvestment <= x_i <= MaxInvestment.
 % INPUTS:
 % > Prices = T-by-n timetable of periodic asset prices.
 %       Used for both the mean return and the covariance matrix.
-% > MinInvestment = it is the minimum investment in each asset [can be empty];
-% > MaxInvestment = it is the maximum investment in each asset [can be empty];
+% > MinInvestment = it is the minimum investment in each asset [can be empty, default 0];
+% > MaxInvestment = it is the maximum investment in each asset [can be empty, default 1];
 % > ReturnLevel =  it is the required return level (1 = minimum variance,
 %       10 = maximum return);
 %
@@ -28,7 +28,7 @@ arguments (Input)
     Prices timetable
     MinInvestment double {mustBeScalarOrEmpty, mustBeBetween(MinInvestment,0,1)}
     MaxInvestment double {mustBeScalarOrEmpty, mustBeBetween(MaxInvestment,0,1)}
-    ReturnLevel (1,1) {mustBeBetween(ReturnLevel,1,10)}
+    ReturnLevel (1,1) {mustBeInteger, mustBeBetween(ReturnLevel,1,10)}
 end
 
 arguments (Output)
@@ -38,6 +38,13 @@ end
 % --- 0) some introductory variables ---
 n = width(Prices); % number of assets
 P = 10; % number of frontier points
+
+% ---- default bounds and feasibility check ----
+if isempty(MinInvestment), MinInvestment = 0; end % no minimum -> long-only
+if isempty(MaxInvestment), MaxInvestment = 1; end % no maximum -> at most 100% in one asset
+if n*MaxInvestment < 1 || n*MinInvestment > 1
+    error('Bounds are incompatible with full investment: n*MaxInvestment must be >= 1 and n*MinInvestment <= 1.')
+end
 
 % ---- 1) Risk matrix H  ----
 rr = tick2ret(Prices);

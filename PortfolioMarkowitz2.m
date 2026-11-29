@@ -9,15 +9,16 @@ function [X] = PortfolioMarkowitz2(Prices,MinInvestment,MaxInvestment, RiskAvers
 %   covariance of Prices returns.
 %
 % It solves
-%     max M*x - lambda * x'*Sigma*x   s.t.  0.99 <= sum(x) <= 1,
-%                                           min_inv <= x_i <= 1.
+%     max M*x - lambda * x'*Sigma*x   s.t.  sum(x) = 1,
+%                                           MinInvestment <= x_i <= MaxInvestment.
 % which, since quadprog is a minimizer, is written as
 %     min 0.5*x'*(2*lambda*Sigma)*x - M*x
 %
 % INPUTS:
 % > Prices = T-by-n timetable of periodic asset prices.
 %       Used for both the mean return and the covariance matrix.
-% > MinInvestment = it is the minimum investment in each asset;
+% > MinInvestment = it is the minimum investment in each asset [can be empty, default 0];
+% > MaxInvestment = it is the maximum investment in each asset [can be empty, default 1];
 % > RiskAversion = it is the risk-aversion coefficient lambda
 %       (higher lambda -> less risky portfolio);
 %
@@ -36,6 +37,13 @@ end
 
 % --- 0) some introductory variables ---
 n = width(Prices); %number of assets
+
+% ---- default bounds and feasibility check ----
+if isempty(MinInvestment), MinInvestment = 0; end % no minimum -> long-only
+if isempty(MaxInvestment), MaxInvestment = 1; end % no maximum -> at most 100% in one asset
+if n*MaxInvestment < 1 || n*MinInvestment > 1
+    error('Bounds are incompatible with full investment: n*MaxInvestment must be >= 1 and n*MinInvestment <= 1.')
+end
 
 % ---- 1) Risk matrix H (scaled by the risk aversion) ----
 rr = tick2ret(Prices);
