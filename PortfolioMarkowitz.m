@@ -68,15 +68,15 @@ opts_lin = optimoptions('linprog','Display','none');
 % ---- 5) Feasible return range (min-risk point and max return) ----
 x_sol = quadprog(H,f,AA,C1,Aeq,beq,lb,ub,[],opts_quad); %solving for the minimum variance portfolio
 pi_min_feasible = M*x_sol; % return of min-risk portfolio
-[~,ret_max] = linprog(-M,AA,C1,[],[],lb,ub,opts_lin); % maximize M*x (it's negative since linprog is a minimizer)
+[~,ret_max] = linprog(-M,AA,C1,Aeq,beq,lb,ub,opts_lin); % maximize M*x (it's negative since linprog is a minimizer)
 pi_max_feasible = -ret_max;
 pi_vec_M = linspace(pi_min_feasible,pi_max_feasible,P); % creating the array of returns
 
 % ---- 6)  Frontier for each level of risk return ----
 X = NaN(n,P); %pre-allocation
 for j = 1:P
-    beq = pi_vec_M(j); %for each level of return...
-    [X(:,j),fval,exitflag(j)] = quadprog(H,f,AA,C1,M,beq,lb,ub,[],opts_quad); %...minimize the variance
+    % for each level of return (and full investment)...
+    [X(:,j),fval,exitflag(j)] = quadprog(H,f,AA,C1,[Aeq; M],[beq; pi_vec_M(j)],lb,ub,[],opts_quad); %...minimize the variance
 end
 X = X(:,ReturnLevel);
 
