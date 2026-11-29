@@ -74,9 +74,10 @@ pi_vec_M = linspace(pi_min_feasible,pi_max_feasible,P); % creating the array of 
 
 % ---- 6)  Frontier for each level of risk return ----
 X = NaN(n,P); %pre-allocation
+Aeq_frontier = [Aeq; M]; % full investment and target return
 for j = 1:P
-    % for each level of return (and full investment)...
-    [X(:,j),fval,exitflag(j)] = quadprog(H,f,AA,C1,[Aeq; M],[beq; pi_vec_M(j)],lb,ub,[],opts_quad); %...minimize the variance
+    beq_frontier = [beq; pi_vec_M(j)]; % for each level of return (and full investment)...
+    [X(:,j),fval,exitflag(j)] = quadprog(H,f,AA,C1,Aeq_frontier,beq_frontier,lb,ub,[],opts_quad); %...minimize the variance
 end
 X = X(:,ReturnLevel);
 
