@@ -39,10 +39,10 @@ The full documentation of each function is in its help text: type `help Function
 | [`PortfolioEW`](PortfolioEW.m) | Equally weighted portfolio: $`x_i = 1/n`$ | none | ✅ |
 | [`PortfolioMarkowitz`](PortfolioMarkowitz.m) | $`\min_x \; x^\top \Sigma x`$ for a target return $`\mu^\top x = \bar r_k`$ (point $`k`$ of a 10-point efficient frontier) | $`\mathbf{1}^\top x = 1`$, $`\;x_{\min} \le x_i \le x_{\max}`$ | ✅ |
 | [`PortfolioMarkowitz2`](PortfolioMarkowitz2.m) | $`\max_x \; \mu^\top x - \lambda \, x^\top \Sigma x`$ (fixed risk aversion) | $`\mathbf{1}^\top x = 1`$, $`\;x_{\min} \le x_i \le x_{\max}`$ | ✅ |
-| [`PortfolioConvexReturnCombination`](PortfolioConvexReturnCombination.m) | $`\min_x \; x^\top \Sigma x`$ for a target return $`m^\top x = \bar r_k`$, with $`m = \phi\,\mu + (1-\phi)\,\bar f`$ (e.g. momentum and value) | $`0.99 \le \mathbf{1}^\top x \le 1`$, $`\;x_{\min} \le x_i \le 1`$ | ✅ |
-| [`PortfolioConvexReturnCombination2`](PortfolioConvexReturnCombination2.m) | $`\max_x \; m^\top x - \lambda \, x^\top \Sigma x`$, with $`m = \phi\,\mu + (1-\phi)\,\bar f`$ | $`0.99 \le \mathbf{1}^\top x \le 1`$, $`\;x_{\min} \le x_i \le 1`$ | ✅ |
+| [`PortfolioConvexReturnCombination`](PortfolioConvexReturnCombination.m) | $`\min_x \; x^\top \Sigma x`$ for a target return $`m^\top x = \bar r_k`$, with $`m = \phi\,z(\mu) + (1-\phi)\,z(\bar f)`$ (e.g. momentum and value) | $`\mathbf{1}^\top x = 1`$, $`\;x_{\min} \le x_i \le x_{\max}`$ | ✅ |
+| [`PortfolioConvexReturnCombination2`](PortfolioConvexReturnCombination2.m) | $`\max_x \; m^\top x - \lambda \, x^\top \Sigma x`$, with $`m = \phi\,\mu + (1-\phi)\,\bar f`$ | $`\mathbf{1}^\top x = 1`$, $`\;x_{\min} \le x_i \le x_{\max}`$ | ✅ |
 
-$`x`$ = portfolio weights, $`\mu`$ and $`\Sigma`$ = sample mean and covariance of the asset returns (from `Prices`), $`\bar f`$ = sample mean of a second return definition (e.g. a financial ratio), $`\phi \in [0,1]`$ = mixing coefficient, $`\lambda > 0`$ = risk aversion, $`\bar r_k`$ = $`k`$-th of 10 target returns between the minimum-variance and the maximum-return portfolio.
+$`x`$ = portfolio weights, $`\mu`$ and $`\Sigma`$ = sample mean and covariance of the asset returns (from `Prices`), $`\bar f`$ = sample mean of a second return definition (e.g. a financial ratio), $`z(\cdot)`$ = cross-sectional z-score across assets, $`\phi \in [0,1]`$ = mixing coefficient, $`\lambda > 0`$ = risk aversion, $`\bar r_k`$ = $`k`$-th of 10 target returns between the minimum-variance and the maximum-return portfolio.
 
 ### Backtesting and evaluation 🔁
 

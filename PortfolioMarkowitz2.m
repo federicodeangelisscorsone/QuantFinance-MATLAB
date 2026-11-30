@@ -65,12 +65,15 @@ C1 = [];
 ub = ones(n,1).*MaxInvestment;
 % lower bound for each asset
 lb = ones(n,1).*MinInvestment;
+
 % ---- 4) Bounds and solver options ----
 f  = -M'; % minus sign: we maximize the return (quadprog is a minimizer)
 opts_quad = optimoptions('quadprog','Display','none','MaxIterations',1000);
+
 % ---- 5) Optimal portfolio for the given risk aversion ----
 [X,~,exitflag] = quadprog(H,f,AA,C1,Aeq,beq,lb,ub,[],opts_quad); % maximize M*x - lambda*x'*Sigma*x
 
 fprintf('=== Optimization: Markowitz (lambda = %g) === \n', RiskAversion);
 fprintf('Optimization: exitflag = %d\n', exitflag);
+
 end

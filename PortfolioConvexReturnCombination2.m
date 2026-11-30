@@ -1,5 +1,5 @@
-function [X] = PortfolioConvexReturnCombination2(Prices,FinancialRatio,phi,MinInvestment,RiskAversion)
-% PortfolioConvexReturnCombination is a function that computes a long-only
+function [X] = PortfolioConvexReturnCombination2(Prices,FinancialRatio,phi,MinInvestment,MaxInvestment,RiskAversion)
+% PortfolioConvexReturnCombination2 is a function that computes a long-only
 % Markowitz portfolio with a fixed risk-aversion coefficient, in which the
 % expected-return vector is a convex combination of two return definitions:
 %
@@ -9,22 +9,22 @@ function [X] = PortfolioConvexReturnCombination2(Prices,FinancialRatio,phi,MinIn
 %   covariance of Prices returns.
 %
 % It solves
-%     max M*x - lambda * x'*Sigma*x   s.t.  0.99 <= sum(x) <= 1,
-%                                           min_inv <= x_i <= 1.
+%     max M*x - lambda * x'*Sigma*x   s.t.  sum(x) = 1,
+%                                           MinInvestment <= x_i <= MaxInvestment.
 % which, since quadprog is a minimizer, is written as
 %     min 0.5*x'*(2*lambda*Sigma)*x - M*x
-
 % INPUTS:
-% > Prices = T-by-n timetable of periodic asset prices.
+% > Prices = T-by-n timetable of daily asset prices.
 %       Used for both the first return definition (sample mean) and the
 %       covariance matrix.
 % > FinancialRatio = T-by-n timetable with the second return definition for the
 %       same n assets, same column order. Its sample mean is used.
-%       Must be in the same units as the returns in timetable1 (e.g.
+%       Must be in the same units as the returns of Prices (e.g.
 %       expected return per period);
 % > phi = is the coefficient of the convex combination between value
 %       and momentum;
-% > MinInvestment = it is the minimum investment in each asset;
+% > MinInvestment = it is the minimum investment in each asset [can be empty, default 0];
+% > MaxInvestment = it is the maximum investment in each asset [can be empty, default 1];
 % > RiskAversion = it is the risk-aversion coefficient lambda
 %       (higher lambda -> less risky portfolio);
 %
@@ -37,43 +37,57 @@ arguments (Input)
     Prices timetable
     FinancialRatio timetable
     phi (1,1) double {mustBeBetween(phi,0,1)}
-    MinInvestment (1,1) double {mustBeBetween(MinInvestment,0,1)}
+    MinInvestment double {mustBeScalarOrEmpty, mustBeBetween(MinInvestment,0,1)}
+    MaxInvestment double {mustBeScalarOrEmpty, mustBeBetween(MaxInvestment,0,1)}
     RiskAversion (1,1) double {mustBePositive}
 end
 arguments (Output)
     X double
 end
+
 % --- 0) some introductory variables ---
 n = width(Prices); %number of assets
+% ---- default bounds and feasibility check ----
+if isempty(MinInvestment), MinInvestment = 0; end % no minimum -> long-only
+if isempty(MaxInvestment), MaxInvestment = 1; end % no maximum -> at most 100% in one asset
+if n*MaxInvestment < 1 || n*MinInvestment > 1
+    error('Bounds are incompatible with full investment: n*MaxInvestment must be >= 1 and n*MinInvestment <= 1.')
+end
+
 % ---- 1) Risk matrix H (scaled by the risk aversion) ----
 rr = tick2ret(Prices);
 rr = rr.Variables;
 Sigma_rr = cov(rr);
 H = 2.*RiskAversion.*Sigma_rr;
+
 % ---- 3) Mean return (used inside the M vector) ----
-mu_rr = mean(rr);
+mu_rr = mean(rr).*252;
+
 % ---- 4) Objective return vector M ----
 mu_obj = FinancialRatio.Variables; % extract the variables
 mu_obj = mean(mu_obj);
+
 % ---- 5) Objective return vector M ----
 M = phi.*mu_rr+(1-phi).*mu_obj;
+
 % ---- 6) Linear constraints ----
-if MinInvestment == 0
-    % we are not considering minimum investment in each industry but only an aggregate constraint
-    AA = [ones(1,n); -ones(1,n)];     % sum(x)<=1 and sum(x)>=0.99
-    C1 = [1;         -0.99];
-    lb = zeros(n,1);
-else
-    AA = [ones(1,n); -ones(1,n)];   % sum(x)<=1 and sum(x)>=0.99 and each (x) >= Threshold
-    C1 = [1;         -0.99];
-    lb = ones(n,1).*MinInvestment; % it implies a minimum investment in each stock/elements of "min_inv" percentage
-end
+% Full investment constraint
+Aeq = ones(1,n);
+beq = 1;
+% Inequality constraints
+AA = [];
+C1 = [];
+% upper bound for each asset
+ub = ones(n,1).*MaxInvestment;
+% lower bound for each asset
+lb = ones(n,1).*MinInvestment;
+
 % ---- 7) Bounds and solver options ----
 f  = -M'; % minus sign: we maximize the return (quadprog is a minimizer)
-ub = ones(n,1);
 opts_quad = optimoptions('quadprog','Display','none','MaxIterations',1000);
+
 % ---- 8) Optimal portfolio for the given risk aversion ----
-[X,~,exitflag] = quadprog(H,f,AA,C1,[],[],lb,ub,[],opts_quad); % maximize M*x - lambda*x'*Sigma*x
+[X,~,exitflag] = quadprog(H,f,AA,C1,Aeq,beq,lb,ub,[],opts_quad); % maximize M*x - lambda*x'*Sigma*x
 fprintf('=== Optimization: Convex Return Definition (lambda = %g) === \n', RiskAversion);
 fprintf('Optimization: exitflag = %d\n', exitflag);
 end
