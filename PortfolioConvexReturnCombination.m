@@ -110,10 +110,16 @@ for j = 1:P
     beq_frontier = [1;pi_vec_M(j)]; % for each target level...
     [X(:,j),fval,exitflag(j)] = quadprog(H,f,AA,C1,Aeq_frontier,beq_frontier,lb,ub,[],opts_quad); %...minimize the variance
 end
+
+% Optimization error warning
+if any(exitflag ~= 1)
+    warning('Some frontier points did not converge.');
+end
+
+% Extracting one Return Level from the optimal set of weights
 X = X(:,ReturnLevel);
 
 fprintf('=== Optimization: Convex Return Definition === \n');
 fprintf('Optimization: %d/%d solutions\n', sum(exitflag==1), P);
-
 
 end

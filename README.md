@@ -50,5 +50,5 @@ $`x`$ = portfolio weights, $`\mu`$ and $`\Sigma`$ = sample mean and covariance o
 |---|---|:---:|
 | [`AssetReturnsBetweenDatesArray`](AssetReturnsBetweenDatesArray.m) | Return of each asset within each holding period | ✅ |
 | [`Backtesting`](Backtesting.m) | Value of a portfolio over time | 🚧 |
-| [`PortfolioConcentration`](PortfolioConcentration.m) | Concentration of a set of portfolio weights | 🚧 |
+| [`PortfolioWeightsMetrics`](PortfolioWeightsMetrics.m) | Concentration indices (Gini, CR, normalized HH, Hannah-Kay, Hall-Tideman) of the portfolio weights at each rebalancing date | ✅ |
 | [`PortfolioRiskReturnMetrics`](PortfolioRiskReturnMetrics.m) | Risk/return diagnostics for several portfolios | 🚧 |

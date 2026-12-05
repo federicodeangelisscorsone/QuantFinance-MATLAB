@@ -57,7 +57,7 @@ end
 % ---- 1) Risk matrix H (scaled by the risk aversion) ----
 rr = tick2ret(Prices);
 rr = rr.Variables;
-Sigma_rr = cov(rr);
+Sigma_rr = cov(rr).*252;
 H = 2.*RiskAversion.*Sigma_rr;
 
 % ---- 3) Mean return (used inside the M vector) ----
