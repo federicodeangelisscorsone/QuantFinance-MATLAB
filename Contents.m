@@ -1,4 +1,4 @@
-% FINANCIAL-TOOLS  Functions for financial data management, portfolio optimization and backtesting.
+% QUANTFINANCE  Functions for financial data management, portfolio optimization and backtesting.
 % Author: Federico De Angelis Scorsone
 %
 % Data management.

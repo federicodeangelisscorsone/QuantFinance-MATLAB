@@ -1,5 +1,7 @@
-# What is `financial-tools`?
-`financial-tools` is a collection of functions I created (and use) for my own projects. Certain problems regarding datasets and analysis can be generalized, meaning that once they are solved, the solutions can be reused.
+# What is `QuantFinance`?
+`QuantFinance` is a collection of functions I created (and use) for my own research. Certain problems regarding datasets, quantitative finance and portfolio selection can be generalized, meaning that once they are solved, the solutions can be reused.
+
+*Disclaimer: MATLAB® is a registered trademark of The MathWorks, Inc. This project is an independent open-source library and is not affiliated with, endorsed, or sponsored by The MathWorks, Inc.*
 
 ## How I work on these functions
 
@@ -11,7 +13,7 @@ Regarding step 2, I avoid having the AI generate the functions from scratch. AI 
 
 # Functions
 
-The full documentation of each function is in its help text: type `help FunctionName` in MATLAB, or open the file. `help financial-tools` prints this index.
+The full documentation of each function is in its help text: type `help FunctionName` in MATLAB, or open the file. `help QuantFinance` prints this index.
 
 ✅ ready · 🚧 work in progress
 

@@ -40,8 +40,8 @@ end
 T = height(W);
 % Number of assets
 N = width(W);
-% rounding to the P significant point on the right
-p = 2;
+% Rounding to the P significant digit on the right
+p = 4;
 
 % Compute concentration indices for each portfolio (one per rebalancing date)
 for k = 1:T
