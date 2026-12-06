@@ -1,8 +1,19 @@
 function [output1] = FittingData(timetable1,variable_of_interest,variable_fitted)
-% "FittingData" is a function that extract from, a stacked timetable, a
-% sub-timetable in which the content is given by "variable_fitted" and the
-% columns are taken from "variable_of_interest".
-% Similar to the built-in function unstack
+% "FittingData" turns a stacked timetable into a wide one: it extracts the
+% values of "variable_fitted" and puts them in one column for each
+% category of "variable_of_interest". Similar to the built-in function
+% "unstack".
+%
+% INPUTS:
+% > timetable1 = stacked timetable (one row per date and category).
+% > variable_of_interest = string, name of the variable whose categories
+%       become the columns (e.g. the industry or ticker).
+% > variable_fitted = string, name of the variable whose values fill the
+%       columns.
+%
+% OUTPUT:
+% > output1 = wide timetable, one row per date and one column per category
+%       of variable_of_interest.
 
 
 arguments (Input)

@@ -1,39 +1,42 @@
 function [X] = PortfolioConvexReturnCombination2(Prices,FinancialRatio,phi,MinInvestment,MaxInvestment,RiskAversion)
-% PortfolioConvexReturnCombination2 is a function that computes a long-only
-% Markowitz portfolio with a fixed risk-aversion coefficient, in which the
+% "PortfolioConvexReturnCombination2" computes a long-only Markowitz
+% portfolio with a fixed risk-aversion coefficient, in which the
 % expected-return vector is a convex combination of two return definitions:
 %
 %     M = phi * mean(return(Prices)) + (1 - phi) * mean(FinancialRatio)
 %
-%    risk is the portfolio variance x'*Sigma*x, with Sigma the sample
-%   covariance of Prices returns.
+% Risk is the portfolio variance x'*Sigma*x, with Sigma the sample
+% covariance of Prices returns. It solves
 %
-% It solves
 %     max M*x - lambda * x'*Sigma*x   s.t.  sum(x) = 1,
-%                                           MinInvestment <= x_i <= MaxInvestment.
+%                                           MinInvestment <= x_i <= MaxInvestment
+%
 % which, since quadprog is a minimizer, is written as
 %     min 0.5*x'*(2*lambda*Sigma)*x - M*x
+%
 % INPUTS:
-% > Prices = T-by-n timetable of daily asset prices.
-%       Used for both the first return definition (sample mean) and the
-%       covariance matrix.
-% > FinancialRatio = T-by-n timetable with the second return definition for the
-%       same n assets, same column order. Its sample mean is used.
-%       Must be in the same units as the returns of Prices (e.g.
-%       expected return per period);
-% > phi = is the coefficient of the convex combination between value
-%       and momentum;
-% > MinInvestment = it is the minimum investment in each asset [can be empty, default 0];
-% > MaxInvestment = it is the maximum investment in each asset [can be empty, default 1];
-% > RiskAversion = it is the risk-aversion coefficient lambda
-%       (higher lambda -> less risky portfolio);
+% > Prices = T-by-n timetable of daily asset prices. Used for both the
+%       first return definition (sample mean) and the covariance matrix.
+% > FinancialRatio = T-by-n timetable with the second return definition for
+%       the same n assets, same column order. Its sample mean is used.
+%       Must be in the same units as the returns of Prices (e.g. expected
+%       return per period).
+% > phi = coefficient of the convex combination between momentum and value
+%       (between 0 and 1).
+% > MinInvestment = minimum investment in each asset [can be empty,
+%       default 0].
+% > MaxInvestment = maximum investment in each asset [can be empty,
+%       default 1].
+% > RiskAversion = risk-aversion coefficient lambda (higher lambda -> less
+%       risky portfolio).
 %
-% OUTPUTS:
-% > X = n-by-1 vector of optimal portfolio weights;
+% OUTPUT:
+% > X = n-by-1 vector of optimal portfolio weights.
 %
-% Some used functions comes from "MATLAB® Optimization Toolbox"
-% *See the paper "Mixing Momentum and Value Strategies in Portfolio
-% Optimization" De Angelis Scorsone F.
+% See the paper "Mixing Momentum and Value Strategies in Portfolio
+% Optimization", De Angelis Scorsone F.
+% Some used functions comes from MATLAB® "Optimization Toolbox" and
+% "Financial Toolbox"
 arguments (Input)
     Prices timetable
     FinancialRatio timetable

@@ -1,14 +1,14 @@
 function [X] = PortfolioEW(Prices)
-% "PortfolioEW" is a function that computes the weights of an equally
-% weighted portfolio.
-% While the EW portfolio is a naive one, having this function can improve readability
-% while put inside long scripts.
+% "PortfolioEW" computes the weights of an equally weighted (1/N)
+% portfolio. While the EW portfolio is a naive one, having this function
+% improves readability inside long scripts.
 %
-% INPUT
-% > Prices = a timetable with prices for each time (on the rows) and
-%          assets (on the columns). Assets are N.
-% OUTPUT
-% > X = an array with weights 1/N
+% INPUTS:
+% > Prices = T-by-N timetable of prices (dates on the rows, N assets on the
+%       columns).
+%
+% OUTPUT:
+% > X = 1-by-N vector of weights, each equal to 1/N.
 
 
 arguments (Input)

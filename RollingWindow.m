@@ -1,8 +1,15 @@
 function [rw,t2] = RollingWindow(t1,m)
-% "RollingWindow" is a function that computes:
-% - the timerange
-% - the datetime
-% of an initial datetime "t" and added by "m" months
+% "RollingWindow" computes a timerange of m months that starts at the date
+% t1 and ends at the end of the month of t1 + m months.
+%
+% INPUTS:
+% > t1 = datetime, start of the window.
+% > m = scalar, length of the window in months.
+%
+% OUTPUT:
+% > rw = timerange from t1 to t2, both ends included ("closed").
+% > t2 = datetime, end of the window: dateshift(t1 + calmonths(m), "end",
+%       "month").
 
 arguments (Input)
     t1 datetime

@@ -23,8 +23,8 @@ function Metrics = PortfolioWeightsMetrics(Weights)
 %
 %   For all indices, higher values = more concentrated portfolio.
 %
-% See the "concentrationIndices" function from MATLAB for a deeper description.
-% Some used functions comes from "MATLAB® Risk Management Toolbox"
+% See the "concentrationIndices" function from MATLAB® for a deeper description.
+% Some used functions comes from MATLAB® "Risk Management Toolbox"
 
 arguments (Input)
     Weights {mustBeA(Weights, ["timetable","double"])}

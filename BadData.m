@@ -1,8 +1,16 @@
 function [NaN_values,Inf_values,Zero_values] = BadData(timetable1)
-% "BadData" is a function that checks for NaN, Inf and zero values in a
-% timetable with a structure as the output of the function "FittingData"
-% (see also the built-in function "unstack"). It returns logical arrays
-% marking where these values are and issues a warning for each type found.
+% "BadData" checks for NaN, Inf and zero values in a timetable with the
+% structure of the output of "FittingData" (see also the built-in function
+% "unstack"). It returns logical arrays marking where these values are and
+% issues a warning with the density (%) of each type found.
+%
+% INPUTS:
+% > timetable1 = T-by-n timetable of numeric data.
+%
+% OUTPUT:
+% > NaN_values  = T-by-n logical array, true where the value is NaN.
+% > Inf_values  = T-by-n logical array, true where the value is Inf.
+% > Zero_values = T-by-n logical array, true where the value is zero.
 
 arguments (Input)
     timetable1 timetable

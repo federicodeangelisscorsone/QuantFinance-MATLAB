@@ -1,8 +1,18 @@
 function [timetable1_output,timetable2_output] = CheckColumns(timetable1,timetable2)
-% "CheckColumns.m" checks that two timetables have the same variables (case-insensitive).
-% Output: both timetables with UPPERCASE variable names and the columns of
-% both sorted in alphabetical order, so that they match. Errors if the
-% variable sets differ.
+% "CheckColumns" checks that two timetables have the same variables
+% (case-insensitive) and puts their columns in the same order. It errors if
+% the two sets of variable names differ.
+%
+% INPUTS:
+% > timetable1 = first timetable.
+% > timetable2 = second timetable, with the same variables as timetable1
+%       (in any order and case).
+%
+% OUTPUT:
+% > timetable1_output = timetable1 with UPPERCASE variable names and
+%       columns sorted in alphabetical order.
+% > timetable2_output = timetable2 with UPPERCASE variable names and
+%       columns sorted in alphabetical order (same order as timetable1_output).
 
 arguments (Input)
     timetable1 timetable

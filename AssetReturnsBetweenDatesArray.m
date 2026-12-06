@@ -1,16 +1,18 @@
 function [SelectedReturns] = AssetReturnsBetweenDatesArray(Prices,CellRW)
-%   "AssetReturnsBetweenDatesArray" is a function that computes the returns
-%   between a set of specific timeranges. This function is considered to be
-%   working with the function "HoldingWindows" from the same library. The
-%   intuition is computing the return within the holding period.
-%   
-%   INPUT 
-%   Prices (Txn) = a timetable of prices each considered asset
-%   CellRW (T2x1) = a cell array where each element is a timerange
-%    
-%   OUTPUT
-%   SelectedReturns = a timetable with the returns between the     
-%   timeranges of the cell array
+% "AssetReturnsBetweenDatesArray" computes the return of each asset within
+% each holding period, i.e. between the first and the last price available
+% in each timerange. It works with the timeranges built by "HoldingWindows"
+% from the same library.
+%
+% INPUTS:
+% > Prices = T-by-n timetable of asset prices (T dates, n assets).
+% > CellRW = K-by-1 cell array; each cell holds a timerange (one holding
+%       period), e.g. the output of "HoldingWindows".
+%
+% OUTPUT:
+% > SelectedReturns = K-by-n timetable of returns, one row per holding
+%       period, computed as P(last day)/P(first day) - 1 and dated at the
+%       last day of the period. Same variable names as Prices.
 
 arguments (Input)
     Prices timetable

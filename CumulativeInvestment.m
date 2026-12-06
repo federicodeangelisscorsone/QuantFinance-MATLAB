@@ -1,19 +1,22 @@
 function PortfolioValue = CumulativeInvestment(Weights, SelectedReturns,Investment, plotMode)
-% "CumulativeInvestment" is a function that, given a set of optimal weights
-% and returns, it computes the value dynamics of a portfolio. Refer to the
-% functions: "AssetReturnsBetweenDatesArray" and one of the Portfolio
-% Optimization function from "QuantFinance-MATLAB"
+% "CumulativeInvestment" computes the value of a portfolio over time, given
+% a set of optimal weights and the asset returns in each holding period.
+% It works with "AssetReturnsBetweenDatesArray" and with one of the
+% portfolio optimization functions of this library.
 %
 % INPUTS:
-% > Weights = a timetable of optimal weights
-% > SelectedReturns = a timetable with the returns between previously chosesn      
-%   timeranges 
-% > Investment = a scalar representing the value of the initial investment
-% > plotMode = a string. When 'True' it plot the PortfolioValue over time,
-%            otherwise it goes silent
+% > Weights = T-by-n timetable of optimal weights (one row per rebalancing
+%       date, n assets).
+% > SelectedReturns = T-by-n timetable of asset returns within each holding
+%       period (e.g. the output of "AssetReturnsBetweenDatesArray").
+% > Investment = scalar, value of the initial investment.
+% > plotMode = string. "ON" plots the portfolio value over time; any other
+%       value gives no plot.
 %
 % OUTPUT:
-% > PortfolioValue = a timetable with the values of the portfolio over time
+% > PortfolioValue = T-by-1 timetable with the variable "Value": the value
+%       of the portfolio at each date, Investment * cumprod(1 + portfolio
+%       return).
 
 arguments (Input)
     Weights {mustBeA(Weights, ["timetable","double"])}

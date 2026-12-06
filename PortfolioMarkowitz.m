@@ -1,30 +1,34 @@
 function [X] = PortfolioMarkowitz(Prices,MinInvestment,MaxInvestment,ReturnLevel)
-% PortfolioMarkowitz is a function that computes a long-only mean-variance
-% (Markowitz) efficient frontier, in which the expected-return vector is the
-% sample mean of the Prices returns:
+% "PortfolioMarkowitz" computes a long-only mean-variance (Markowitz)
+% efficient frontier, in which the expected-return vector is the sample
+% mean of the Prices returns:
 %
 %     M = mean(return(Prices))
 %
-%    risk is the portfolio variance x'*Sigma*x, with Sigma the sample
-%   covariance of Prices returns.
+% Risk is the portfolio variance x'*Sigma*x, with Sigma the sample
+% covariance of Prices returns. For P = 10 target values of M*x, equally
+% spaced between the minimum-variance portfolio and the maximum-M
+% portfolio, it solves
 %
-% For P = 10 target values of M*x, equally spaced between the
-% minimum-variance portfolio and the maximum-M portfolio, it solves
 %     min x'*Sigma*x   s.t.  M*x = target,  sum(x) = 1,
 %                            MinInvestment <= x_i <= MaxInvestment.
+%
 % INPUTS:
-% > Prices = T-by-n timetable of periodic asset prices.
-%       Used for both the mean return and the covariance matrix.
-% > MinInvestment = it is the minimum investment in each asset [can be empty, default 0];
-% > MaxInvestment = it is the maximum investment in each asset [can be empty, default 1];
-% > ReturnLevel =  it is the required return level (1 = minimum variance,
-%       10 = maximum return);
+% > Prices = T-by-n timetable of periodic asset prices. Used for both the
+%       mean return and the covariance matrix.
+% > MinInvestment = minimum investment in each asset [can be empty,
+%       default 0].
+% > MaxInvestment = maximum investment in each asset [can be empty,
+%       default 1].
+% > ReturnLevel = required return level, integer from 1 (minimum variance)
+%       to 10 (maximum return).
 %
-% OUTPUTS:
-% > X = n-by-1 vector of portfolio weights: the column ReturnLevel of the
-%       10-point efficient frontier;
+% OUTPUT:
+% > X = n-by-1 vector of portfolio weights: the point ReturnLevel of the
+%       10-point efficient frontier.
 %
-% Some used functions comes from "MATLAB® Optimization Toolbox"
+% Some used functions comes from MATLAB® "Optimization Toolbox" and
+% "Financial Toolbox"
 
 arguments (Input)
     Prices timetable

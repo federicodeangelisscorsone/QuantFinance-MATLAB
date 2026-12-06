@@ -1,31 +1,34 @@
 function [X] = PortfolioMarkowitz2(Prices,MinInvestment,MaxInvestment, RiskAversion)
-% PortfolioMarkowitz2 is a function that computes a long-only
-% Markowitz portfolio with a fixed risk-aversion coefficient, in which the
-% expected-return vector is the sample mean of the Prices returns:
+% "PortfolioMarkowitz2" computes a long-only Markowitz portfolio with a
+% fixed risk-aversion coefficient, in which the expected-return vector is
+% the sample mean of the Prices returns:
 %
 %     M = mean(return(Prices))
 %
-%    risk is the portfolio variance x'*Sigma*x, with Sigma the sample
-%   covariance of Prices returns.
+% Risk is the portfolio variance x'*Sigma*x, with Sigma the sample
+% covariance of Prices returns. It solves
 %
-% It solves
 %     max M*x - lambda * x'*Sigma*x   s.t.  sum(x) = 1,
-%                                           MinInvestment <= x_i <= MaxInvestment.
+%                                           MinInvestment <= x_i <= MaxInvestment
+%
 % which, since quadprog is a minimizer, is written as
 %     min 0.5*x'*(2*lambda*Sigma)*x - M*x
 %
 % INPUTS:
-% > Prices = T-by-n timetable of periodic asset prices.
-%       Used for both the mean return and the covariance matrix.
-% > MinInvestment = it is the minimum investment in each asset [can be empty, default 0];
-% > MaxInvestment = it is the maximum investment in each asset [can be empty, default 1];
-% > RiskAversion = it is the risk-aversion coefficient lambda
-%       (higher lambda -> less risky portfolio);
+% > Prices = T-by-n timetable of periodic asset prices. Used for both the
+%       mean return and the covariance matrix.
+% > MinInvestment = minimum investment in each asset [can be empty,
+%       default 0].
+% > MaxInvestment = maximum investment in each asset [can be empty,
+%       default 1].
+% > RiskAversion = risk-aversion coefficient lambda (higher lambda -> less
+%       risky portfolio).
 %
-% OUTPUTS:
-% > X = n-by-1 vector of optimal portfolio weights;
+% OUTPUT:
+% > X = n-by-1 vector of optimal portfolio weights.
 %
-% Some used functions comes from "MATLAB® Optimization Toolbox"
+% Some used functions comes from MATLAB® "Optimization Toolbox" and
+% "Financial Toolbox"
 
 arguments (Input)
     Prices timetable

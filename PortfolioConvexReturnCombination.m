@@ -1,42 +1,45 @@
 function [X] = PortfolioConvexReturnCombination(Prices,FinancialRatio,phi,MinInvestment,MaxInvestment,ReturnLevel)
-% PortfolioConvexReturnCombination is a function that computes a long-only mean-variance
+% "PortfolioConvexReturnCombination" computes a long-only mean-variance
 % efficient frontier in which the expected-return vector is a convex
 % combination of two standardized return definitions:
 %
 %     M = phi * z(mean(return(Prices))) + (1 - phi) * z(mean(FinancialRatio))
 %
-%   where z(.) is the cross-sectional z-score across the n assets
-%   (subtract the mean, divide by the standard deviation), so that the two
-%   definitions are on the same scale before being mixed.
+% where z(.) is the cross-sectional z-score across the n assets (subtract
+% the mean, divide by the standard deviation), so that the two definitions
+% are on the same scale before being mixed. Risk is the portfolio variance
+% x'*Sigma*x, with Sigma the annualized sample covariance of Prices returns
+% (x252, daily data). For P = 10 target values of M*x, equally spaced
+% between the minimum-variance portfolio and the maximum-M portfolio, it
+% solves
 %
-%    risk is the portfolio variance x'*Sigma*x, with Sigma the annualized
-%   sample covariance of Prices returns (x252, daily data).
-%
-% For P = 10 target values of M*x, equally spaced between the
-% minimum-variance portfolio and the maximum-M portfolio, it solves
 %     min x'*Sigma*x   s.t.  M*x = target,  sum(x) = 1,
 %                            MinInvestment <= x_i <= MaxInvestment.
+%
 % INPUTS:
-% > Prices = T-by-n timetable of daily asset prices.
-%       Used for both the first return definition (sample mean) and the
-%       covariance matrix.
-% > FinancialRatio = T-by-n timetable with the second return definition for the
-%       same n assets, same column order. Its sample mean is used
-%       (standardized, so it does not need to be in the same units as returns);
-% > phi = is the coefficient of the convex combination between value
-%       and momentum (between 0 and 1);
-% > MinInvestment = it is the minimum investment in each asset [can be empty, default 0];
-% > MaxInvestment = it is the maximum investment in each asset [can be empty, default 1];
-% > ReturnLevel = it is the required return level (1 = minimum variance,
-%       10 = maximum return);
+% > Prices = T-by-n timetable of daily asset prices. Used for both the
+%       first return definition (sample mean) and the covariance matrix.
+% > FinancialRatio = T-by-n timetable with the second return definition for
+%       the same n assets, same column order. Its sample mean is used
+%       (standardized, so it does not need to be in the same units as
+%       returns).
+% > phi = coefficient of the convex combination between momentum and value
+%       (between 0 and 1).
+% > MinInvestment = minimum investment in each asset [can be empty,
+%       default 0].
+% > MaxInvestment = maximum investment in each asset [can be empty,
+%       default 1].
+% > ReturnLevel = required return level, integer from 1 (minimum variance)
+%       to 10 (maximum return).
 %
-% OUTPUTS:
-% > X = n-by-1 vector of portfolio weights: the column ReturnLevel of the
-%       10-point efficient frontier;
+% OUTPUT:
+% > X = n-by-1 vector of portfolio weights: the point ReturnLevel of the
+%       10-point efficient frontier.
 %
-% Some used functions comes from "MATLAB® Optimization Toolbox"
-% *See the paper "Mixing Momentum and Value Strategies in Portfolio
-% Optimization" De Angelis Scorsone F.
+% See the paper "Mixing Momentum and Value Strategies in Portfolio
+% Optimization", De Angelis Scorsone F.
+% Some used functions comes from MATLAB® "Optimization Toolbox" and
+% "Financial Toolbox"
 
 arguments (Input)
     Prices timetable

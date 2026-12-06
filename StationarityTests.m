@@ -1,9 +1,23 @@
 function [results_adf,results_pp,results_kpss] = StationarityTests(timetable1,lags)
-%"StationarityTests" is a function that applies a collection of statistical
-%tests to a timetable. If the timetable is a matrix, it consider each
-%column as a single variable.
-%An example of timetable in which you can apply this
-%function is given as an output from the "FittingData" function
+% "StationarityTests" applies the ADF, PP and KPSS stationarity tests to
+% each column of a timetable, treating each column as a separate variable.
+% An example of input is the output of "FittingData".
+%
+% INPUTS:
+% > timetable1 = T-by-n timetable, one variable per column.
+% > lags = number of lags used in the three tests.
+%
+% OUTPUT:
+% > results_adf  = n-by-5 table of the Augmented Dickey-Fuller test (model
+%       "ARD"): variable name, h, p-value, statistic, critical value.
+% > results_pp   = n-by-5 table of the Phillips-Perron test (model "ARD"),
+%       same columns.
+% > results_kpss = n-by-5 table of the KPSS test, same columns.
+%
+%   For ADF and PP the null hypothesis is a unit root; for KPSS it is
+%   stationarity.
+%
+% Some used functions comes from MATLAB® "Econometrics Toolbox"
 
 arguments (Input)
     timetable1 timetable

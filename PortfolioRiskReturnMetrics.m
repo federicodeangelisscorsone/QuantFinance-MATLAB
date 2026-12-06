@@ -1,23 +1,23 @@
 function Metrics = PortfolioRiskReturnMetrics(PortfolioValue)
-% PortfolioRiskReturnMetrics computes risk/return diagnostics for multiple
-% portfolios from their value (wealth) time series.
+% "PortfolioRiskReturnMetrics" computes risk/return diagnostics for one or
+% more portfolios from their value (wealth) time series, one portfolio per
+% column. Returns are simple returns per period (not annualized).
 %
-% INPUT 
-% > PortfolioValue = a timeseries of the value of a portfolio. Can be a
-% timetable or a double
+% INPUTS:
+% > PortfolioValue = T-by-K timetable or matrix of portfolio values
+%       (T dates, K portfolios).
 %
-% OUTPUT
-% > Metrics = struct with fields, each a 1-by-T vector (one value per date).
-%       w_[i] denotes the weights sorted in ascending order. 
-%   > Mu = Avg. Portfolio Return
-%   > Sigma = Avg. Portfolio Volatility
-%   > SharpeRatio = Mu/Sigma
-%   > MaxDD = Maximum potential loss from observed peak
-%   > InfoRatio = computes the information ratio for each asset relative to
-%   the Benchmark. Benchmark is set as 2% (inflation)
-%   > Value-at-Risk = Value-at-Risk of Portfolio returns at a 5% level
+% OUTPUT:
+% > Metrics = struct with fields, each with one value per portfolio:
+%   > Mu          = average portfolio return per period.
+%   > Sigma       = standard deviation of the portfolio returns per period.
+%   > SharpeRatio = Mu / Sigma (no risk-free rate).
+%   > MaxDD       = maximum drawdown: largest loss from an observed peak.
+%   > InfoRatio   = information ratio relative to a benchmark of 2%
+%                   (inflation).
+%   > VaR         = Value-at-Risk of the portfolio returns at a 5% level.
 %
-% Some used functions comes from "MATLAB® Financial Toolbox" and "Risk
+% Some used functions comes from MATLAB® "Financial Toolbox" and "Risk
 % Management Toolbox"
 
 arguments (Input)
@@ -34,9 +34,6 @@ if istimetable(PortfolioValue)
 else 
     V = PortfolioValue; 
 end
-
-% ===== MATLAB TOOLBOX CHECK ====
-% assert
 
 % Rounding to p decimal places
 p = 4;
@@ -64,7 +61,7 @@ Metrics.InfoRatio = round(InfoRatio,p);
 
 % Value-at-Risk
 ConfLevel = 0.05;
-VaR = valueAtRisk("empirical",ConfLevel,InputData=tick2ret(V));
-Metrics.VaR = VaR;
+VaR = valueAtRisk("empirical",0.95,InputData=tick2ret(V)');
+Metrics.VaR = round(VaR,p);
 
 end

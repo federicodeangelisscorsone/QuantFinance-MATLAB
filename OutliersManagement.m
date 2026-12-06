@@ -1,9 +1,22 @@
 function [out_timetable,perc_before,perc_after] = OutliersManagement(timetable1, findmethod, fillmethod)
-% OutliersManagement is a function that detects the outliers in a timetable and replaces them,
-% using the built-in functions "isoutlier" and "filloutliers". 
-% The detection method and the fill method are chosen by the user. 
-% Besides the cleaned timetable, it returns the share of values flagged as 
-% outliers before and after the treatment, as a quick diagnostic.
+% "OutliersManagement" detects the outliers in a timetable and replaces
+% them, using the built-in functions "isoutlier" and "filloutliers". The
+% detection and fill methods are chosen by the user. It also prints the
+% share of values flagged as outliers before and after the treatment.
+%
+% INPUTS:
+% > timetable1 = timetable of numeric data.
+% > findmethod = string, detection method of "isoutlier" (e.g. "median",
+%       "quartiles", "grubbs").
+% > fillmethod = string, fill method of "filloutliers" (e.g. "linear",
+%       "clip", "center").
+%
+% OUTPUT:
+% > out_timetable = timetable1 with the outliers replaced.
+% > perc_before = share (%) of values flagged as outliers before the
+%       treatment.
+% > perc_after = share (%) of values flagged as outliers after the
+%       treatment.
 
 arguments (Input)
     timetable1 timetable
