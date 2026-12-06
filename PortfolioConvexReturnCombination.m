@@ -34,6 +34,7 @@ function [X] = PortfolioConvexReturnCombination(Prices,FinancialRatio,phi,MinInv
 % > X = n-by-1 vector of portfolio weights: the column ReturnLevel of the
 %       10-point efficient frontier;
 %
+% Some used functions comes from "MATLAB® Optimization Toolbox"
 % *See the paper "Mixing Momentum and Value Strategies in Portfolio
 % Optimization" De Angelis Scorsone F.
 

@@ -23,6 +23,8 @@ function [X] = PortfolioMarkowitz(Prices,MinInvestment,MaxInvestment,ReturnLevel
 % OUTPUTS:
 % > X = n-by-1 vector of portfolio weights: the column ReturnLevel of the
 %       10-point efficient frontier;
+%
+% Some used functions comes from "MATLAB® Optimization Toolbox"
 
 arguments (Input)
     Prices timetable

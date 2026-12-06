@@ -31,6 +31,7 @@ function [X] = PortfolioConvexReturnCombination2(Prices,FinancialRatio,phi,MinIn
 % OUTPUTS:
 % > X = n-by-1 vector of optimal portfolio weights;
 %
+% Some used functions comes from "MATLAB® Optimization Toolbox"
 % *See the paper "Mixing Momentum and Value Strategies in Portfolio
 % Optimization" De Angelis Scorsone F.
 arguments (Input)

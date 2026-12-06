@@ -21,9 +21,8 @@
 %
 % Backtesting and evaluation.
 %   AssetReturnsBetweenDatesArray     - Return of each asset within each holding period.
-%   Backtesting                       - Value of a portfolio over time (work in progress).
 %   CumulativeInvestment              - Value of a portfolio over time from weights and holding-period returns (work in progress).
 %   PortfolioWeightsMetrics           - Concentration indices of the portfolio weights at each rebalancing date.
-%   PortfolioRiskReturnMetrics        - Risk/return diagnostics for several portfolios (work in progress).
+%   PortfolioRiskReturnMetrics        - Mean, volatility, Sharpe, max drawdown, information ratio and VaR from portfolio values (work in progress).
 %
 % Type "help FunctionName" for the full documentation of each function.

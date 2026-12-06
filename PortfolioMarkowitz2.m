@@ -24,6 +24,8 @@ function [X] = PortfolioMarkowitz2(Prices,MinInvestment,MaxInvestment, RiskAvers
 %
 % OUTPUTS:
 % > X = n-by-1 vector of optimal portfolio weights;
+%
+% Some used functions comes from "MATLAB® Optimization Toolbox"
 
 arguments (Input)
     Prices timetable

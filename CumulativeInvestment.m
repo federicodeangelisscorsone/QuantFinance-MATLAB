@@ -19,7 +19,7 @@ arguments (Input)
     Weights {mustBeA(Weights, ["timetable","double"])}
     SelectedReturns {mustBeA(SelectedReturns, ["timetable","double"])}
     Investment (1,1) double 
-    plotMode logical
+    plotMode string
 end
 arguments (Output)
     PortfolioValue timetable
@@ -29,16 +29,14 @@ R    = SelectedReturns.Variables;          % T×n, industry returns in each hold
 % Portfolio results
 PortfolioReturns = sum(Weights .* R, 2);             % T×1, portfolio return each month
 % Computing the portfolio 
-PortfolioValue = investment.*cumprod(1 + PortfolioReturns); 
+PortfolioValue = Investment.*cumprod(1 + PortfolioReturns); 
 % Renaming the columns of the timetable
 PortfolioValue.Properties.VariableNames = "Value";
 PortfolioValue.Properties.DimensionNames{1} = 'Time';
 
 switch plotMode
-    case 'True'
+    case 'ON'
         plot(PortfolioValue.Time, PortfolioValue.Value, 'LineWidth', 1.5);
-        xlabel('Date');
-        ylabel('Portfolio Value');
-        title('Cumulative Portfolio Value');
         grid on;
+    otherwise
 end
