@@ -1,14 +1,14 @@
 function Metrics = PortfolioRiskReturnMetrics(PortfolioValue)
-% "PortfolioRiskReturnMetrics" computes risk/return diagnostics for one or
-% more portfolios from their value (wealth) time series, one portfolio per
-% column. Returns are simple returns per period (not annualized).
+% "PortfolioRiskReturnMetrics" computes risk/return diagnostics for a
+% single portfolio from its value (wealth) time series. Returns are simple
+% returns per period (not annualized).
 %
 % INPUTS:
-% > PortfolioValue = T-by-K timetable or matrix of portfolio values
-%       (T dates, K portfolios).
+% > PortfolioValue = T-by-1 timetable or vector of portfolio values
+%       (T dates, one portfolio).
 %
 % OUTPUT:
-% > Metrics = struct with fields, each with one value per portfolio:
+% > Metrics = struct with scalar fields:
 %   > Mu          = average portfolio return per period.
 %   > Sigma       = standard deviation of the portfolio returns per period.
 %   > SharpeRatio = Mu / Sigma (no risk-free rate).
