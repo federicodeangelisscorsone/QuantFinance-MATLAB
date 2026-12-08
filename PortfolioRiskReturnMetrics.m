@@ -8,7 +8,8 @@ function Metrics = PortfolioRiskReturnMetrics(PortfolioValue)
 %       (T dates, one portfolio).
 %
 % OUTPUT:
-% > Metrics = struct with scalar fields:
+% > Metrics = 1-by-6 table, one column per metric (values rounded to 4
+%   decimals):
 %   > Mu          = average portfolio return per period.
 %   > Sigma       = standard deviation of the portfolio returns per period.
 %   > SharpeRatio = Mu / Sigma (no risk-free rate).
@@ -25,7 +26,7 @@ arguments (Input)
 end
 
 arguments (Output)
-    Metrics struct
+    Metrics table
 end
 
 if istimetable(PortfolioValue)
@@ -39,29 +40,27 @@ end
 p = 4;
 
 % Average Mu and Standard Deviation of the portfolio returns
-Mu = mean(tick2ret(V));
-Sigma = std(tick2ret(V));
-Metrics.Mu = Mu;
-Metrics.Sigma = Sigma;
+Mu = round(mean(tick2ret(V)),p);
+Sigma = round(std(tick2ret(V)),p);
 
 % Sharpe Ratio
 SharpeRatio = round(Mu/Sigma,p);
-Metrics.SharpeRatio = SharpeRatio;
 
 % Max Drawdown
 MaxDD = round(maxdrawdown(V),p);
-Metrics.MaxDD = MaxDD;
 
 % Information Ratio
 Benchmark = 0.02;
 [nrow,ncol] = size(tick2ret(V));
 Benchmark = Benchmark.*ones(nrow,ncol);
 InfoRatio = inforatio(tick2ret(V),Benchmark);
-Metrics.InfoRatio = round(InfoRatio,p);
+InfoRatio = round(InfoRatio,p);
 
 % Value-at-Risk
 ConfLevel = 0.05;
 VaR = valueAtRisk("empirical",0.95,InputData=tick2ret(V)');
-Metrics.VaR = round(VaR,p);
+VaR = round(VaR,p);
 
+Metrics = table(Mu, Sigma, SharpeRatio, MaxDD, InfoRatio, VaR, ...
+    'VariableNames', {'Mu','Sigma','SharpeRatio','MaxDD','InfoRatio','VaR'});
 end
