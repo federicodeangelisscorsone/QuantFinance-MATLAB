@@ -18,6 +18,7 @@
 %   PortfolioMarkowitz2               - Mean-variance portfolio with a fixed risk aversion (max mu'x - lambda x'Sigma x).
 %   PortfolioConvexReturnCombination  - Efficient-frontier point with a convex combination of two return definitions (e.g. momentum and value).
 %   PortfolioConvexReturnCombination2 - Fixed risk-aversion portfolio with a convex combination of two return definitions.
+%   PortfolioMaxSharpe                - Long-only, fully invested maximum Sharpe ratio portfolio (work in progress).
 %
 % Backtesting and evaluation.
 %   AssetReturnsBetweenDatesArray     - Return of each asset within each holding period.
