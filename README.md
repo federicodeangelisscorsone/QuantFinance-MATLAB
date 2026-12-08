@@ -59,3 +59,4 @@ $`x`$ = portfolio weights, $`\mu`$ and $`\Sigma`$ = sample mean and covariance o
 | [`CumulativeInvestment`](CumulativeInvestment.m) | Value of a portfolio over time from its weights and the asset returns in each holding period, with an optional plot | 🚧 |
 | [`PortfolioWeightsMetrics`](PortfolioWeightsMetrics.m) | Concentration indices (Gini, CR, normalized HH, Hannah-Kay, Hall-Tideman) of the portfolio weights at each rebalancing date | ✅ |
 | [`PortfolioRiskReturnMetrics`](PortfolioRiskReturnMetrics.m) | Mean return, volatility, Sharpe ratio, maximum drawdown, information ratio and VaR from portfolio values | 🚧 |
+| [`HeatRiskReturnMap`](HeatRiskReturnMap.m) | Heatmap table comparing the risk-return metrics of several portfolios; each metric is colored from best (green) to worst (red) | ✅ |
