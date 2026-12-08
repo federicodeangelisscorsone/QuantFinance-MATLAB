@@ -1,8 +1,7 @@
 function htmp = HeatRiskReturnMap(MetricsArray, NamesArray)
-% "HeatRiskReturnMap" takes the risk/return metrics of several portfolios, 
-% puts them in one table, and draws that table as a picture where every cell 
-% is colored from red (worst) to green (best).
-% Each column is judged on its own, against the best value in that column.
+% "HeatRiskReturnMap" builds a colored table (heatmap) of the
+% "Portfolio Risk Return Metrics" for different portfolios.
+% Each column is colored on its own scale: green = best, red = worst.
 %
 % INPUTS:
 % > MetricsArray = 1xK cell array of "Metrics" tables, one per portfolio.
@@ -10,9 +9,10 @@ function htmp = HeatRiskReturnMap(MetricsArray, NamesArray)
 %   1xM, one column per metric (e.g. Mu Sigma SharpeRatio MaxDD InfoRatio VaR).
 %   Colors follow the column NAMES, so the column order does not matter.
 % > NamesArray = 1xK string array with the name of each strategy.
+%   Names are read as LaTeX, e.g. "Convex Return $\phi=0.5$" (use double quotes).
 %
 % OUTPUT:
-% > htmp = Kx6 table with the metrics of each portfolio (rows = strategies).
+% > htmp = KxM table with the metrics of each portfolio (rows = strategies).
 
 arguments (Input)
     MetricsArray cell
@@ -22,22 +22,28 @@ arguments (Output)
     htmp table
 end
 
-% Stack the K one-row tables into a single Kx6 table
-htmp = vertcat(MetricsArray{:});
-htmp.Properties.RowNames = cellstr(NamesArray);
+% --- Creating the table with all the results as output
+% Stack the K one-row tables into a single KxM table
+htmp = vertcat(MetricsArray{:}); % from a cell array to a single table
+htmp.Properties.RowNames = cellstr(NamesArray); % name of each row of the table
 
-% Take the numbers and the labels out of the table
-data = htmp{:,:};
-rowLabels = htmp.Properties.RowNames;
-colLabels = htmp.Properties.VariableNames;
-[K, M] = size(data);
+% --- Extracting values out of a table
+data = htmp{:,:}; % Extracting the contents of the table
+rowLabels = htmp.Properties.RowNames; % extracting the rows (names of the portfolios) from the table
+colLabels = htmp.Properties.VariableNames; % extracting the columns (risk return metrics) of the table
+[NumberOfPortfolios, NumberOfMetrics] = size(data); % number of portfolios and metrics
 
+% --- Creating the benchmark for each metric
 % For each column pick the benchmark (best value = green) and the worst
 % value (red); every other cell is scored by how close it is to the best:
 % score = 1 at the benchmark, 0 at the worst.
 % The column is chosen by its name, so the column order does not matter.
-score = nan(K, M);
-for j = 1:M
+
+% Pre-allocation of the scores
+score = nan(NumberOfPortfolios, NumberOfMetrics);
+% For each metric
+for j = 1:NumberOfMetrics
+    % We extract the metric j for every portfolio
     x = data(:, j);
     switch colLabels{j}
         case {'Mu', 'SharpeRatio', 'InfoRatio'}
@@ -56,21 +62,31 @@ for j = 1:M
             worst = max(x);
         otherwise
             % Unknown metric: leave the column white
-            continue
+            continue % "continue" skips the rest of this iteration and goes to the next column
     end
+    % We are assigning a score to each element of column j
+    % (it's a column-wise operation)
     score(:, j) = (x - worst) ./ (best - worst);
 end
 
-% Red -> yellow -> green colormap with 256 shades
-red = [0.97, 0.41, 0.42];
-yellow = [1.00, 0.92, 0.52];
-green = [0.39, 0.75, 0.48];
-cmap = interp1([0; 0.5; 1], [red; yellow; green], linspace(0, 1, 256));
+% --- Creating 256 shades for a colormap
+shades = 256;
+red = [0.97, 0.41, 0.42]; % Normalized RGB value for RED
+yellow = [1.00, 0.92, 0.52]; % Normalized RGB value for YELLOW
+green = [0.39, 0.75, 0.48]; % Normalized RGB value for GREEN
+% This creates a 256x3 matrix with combinations of RGB colors.
+% As a result, we have that the first row is the RGB color combination for
+% RED, while the last row is for GREEN
+cmap = interp1([0; 0.5; 1], [red; yellow; green], linspace(0, 1, shades));
 
-% Turn each score into an RGB color (white if the score is missing)
-rgb = ones(K, M, 3);
-for i = 1:K
-    for j = 1:M
+% --- Turn each score into an RGB color (white if the score is missing)
+% The intuition is that we are creating a collection of rectangles with the
+% color bound to the respective level of score
+rgb = ones(NumberOfPortfolios, NumberOfMetrics, 3); % Pre-allocation
+% We are creating a 3D-Array. Sheet1 holds the red amount of each cell,
+% Sheet2 holds the green amount and Sheet3 the blue amount
+for i = 1:NumberOfPortfolios % For each portfolio
+    for j = 1:NumberOfMetrics % For each metric
         if ~isnan(score(i, j))
             rgb(i, j, :) = cmap(round(score(i, j) * 255) + 1, :);
         end
@@ -78,41 +94,63 @@ for i = 1:K
 end
 
 % Size of each rectangle in pixels (change these to resize the cells)
-cellW = 80;
-cellH = 22;
+cellW = 80; % cell width
+cellH = 22; % cell height
 
-% Figure sized to fit the grid exactly, plus margins for the labels
-figure('Color', 'w', 'Units', 'pixels', ...
-    'Position', [100, 100, M*cellW + 140, K*cellH + 60]);
-axes('Units', 'pixels', 'Position', [120, 10, M*cellW, K*cellH]);
+% Create the figure and the axes (final size is fixed below, after the
+% labels are drawn and MATLAB knows how much space they need)
+fig = figure('Color', 'w', 'Units', 'pixels');
+% We are creating the borders of the heatmap
+ax = axes('Units', 'pixels', 'Position', [10, 10, NumberOfMetrics*cellW, NumberOfPortfolios*cellH]);
 
-% Draw the colored grid
-image(rgb);
+% --- Creating a grid with colors
+% We are filling the empty background with colors.
+% image displays the data in array C as an image. The array C can be a 3-D array of RGB triplets
+image(rgb); % 
 hold on
-set(gca, 'XTick', 1:M, 'XTickLabel', colLabels, 'YTick', 1:K, ...
+
+% Labels: column names on top, strategy names on the left.
+% Labels are read as LaTeX, so NamesArray can contain e.g. "$ math stuff here$"
+% this is useful for setting properties of a graphic object. The goal is to
+% modify the "ax" object created before.
+set(ax, 'XTick', 1:NumberOfMetrics, 'XTickLabel', colLabels, 'YTick', 1:NumberOfPortfolios, ...
     'YTickLabel', rowLabels, 'XAxisLocation', 'top', 'TickLength', [0 0], ...
-    'TickLabelInterpreter', 'none', 'FontSize', 10);
+    'TickLabelInterpreter', 'latex', 'FontSize', 12); 
+
+% Measure the space taken by the labels and resize so nothing is cut off
+drawnow;                              % let MATLAB draw and measure the labels
+pad = ax.TightInset;                  % [left bottom right top] label space
+ax.Position = [pad(1) + 10, 10, NumberOfMetrics*cellW, NumberOfPortfolios*cellH];
+fig.Position(3:4) = [pad(1) + NumberOfMetrics*cellW + 20, pad(4) + NumberOfPortfolios*cellH + 20];
 
 % Draw the cell borders
-for x = 0.5:1:M+0.5
-    plot([x x], [0.5 K+0.5], 'k-');
+for x = 0.5:1:NumberOfMetrics+0.5
+    plot([x x], [0.5 NumberOfPortfolios+0.5], 'k-');
 end
-for y = 0.5:1:K+0.5
-    plot([0.5 M+0.5], [y y], 'k-');
+for y = 0.5:1:NumberOfPortfolios+0.5
+    plot([0.5 NumberOfMetrics+0.5], [y y], 'k-');
 end
 
+% Metrics shown as percentages (stored as decimals: 0.05 -> 5.000%)
+pctCols = {'Mu', 'Sigma', 'MaxDD', 'VaR'};
+
 % Write the value inside each cell ('-' if missing)
-for i = 1:K
-    for j = 1:M
+for i = 1:NumberOfPortfolios % for each portfolio
+    for j = 1:NumberOfMetrics % for each metric
+        % we write a "-" in case it is empty
         if isnan(data(i, j))
             str = '-';
+        elseif ismember(colLabels{j}, pctCols) % we select the ones with the percentage
+            str = sprintf('%.3f%%', 100 * data(i, j));   % percentage. HERE it multiplies by 100
         else
-            str = sprintf('%.3f', data(i, j));
+            str = sprintf('%.3f', data(i, j));            % plain number
         end
+        % this is the code that actually writes on top of colored rectangles 
         text(j, i, str, 'HorizontalAlignment', 'center', ...
-            'FontSize', 10, 'FontWeight', 'bold');
+            'FontSize', 10, 'FontWeight', 'bold'); % "j,i" are the x,y of the position
     end
 end
+
 hold off
 
 end
