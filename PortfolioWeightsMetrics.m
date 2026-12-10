@@ -54,7 +54,7 @@ T = height(W);
 N = width(W);
 
 % Checking some conditions for the correct output
-mustBeNonnegative(W); % weights are strictly positive
+mustBeNonnegative(W); % weights are nonnegative
 assert(N>=2, "At least 2 assets are required");
 % Rounding to p decimal places
 p = 4;

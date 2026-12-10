@@ -36,7 +36,7 @@ Metrics = {GiniPlot, CR, nHH, EucDis};
 Titles  = ["Gini index", "Concentration Ratio", ...
     "Normalised Herfindahl-Hirschman index", "Euclidean Distance"];
 YLabels = ["Gini index", "Largest weight", "Normalised HH", ...
-    "||w_t - w_{t-1}||_2"];
+    "$\|w_t - w_{t-1}\|_2$"];
 
 fig = figure;
 tl  = tiledlayout(fig, 2, 2, "TileSpacing", "compact");
