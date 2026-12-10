@@ -57,6 +57,7 @@ $`x`$ = portfolio weights, $`\mu`$ and $`\Sigma`$ = sample mean and covariance o
 |---|---|:---:|
 | [`AssetReturnsBetweenDatesArray`](AssetReturnsBetweenDatesArray.m) | Return of each asset within each holding period | ✅ |
 | [`CumulativeInvestment`](CumulativeInvestment.m) | Value of a portfolio over time from its weights and the asset returns in each holding period, with an optional plot | 🚧 |
-| [`PortfolioWeightsMetrics`](PortfolioWeightsMetrics.m) | Concentration indices (Gini, CR, normalized HH, Hannah-Kay, Hall-Tideman) of the portfolio weights at each rebalancing date | ✅ |
+| [`PortfolioWeightsMetrics`](PortfolioWeightsMetrics.m) | Concentration indices (Gini, CR, normalized HH, Hannah-Kay, Hall-Tideman) of the portfolio weights at each rebalancing date, and the Euclidean distance between consecutive weights (rebalancing) | ✅ |
+| [`PlotWeightsMetrics`](PlotWeightsMetrics.m) | Plots the Gini index, concentration ratio, normalized HH and Euclidean distance of several portfolios over time (2-by-2 figure, shared legend) | 🚧 |
 | [`PortfolioRiskReturnMetrics`](PortfolioRiskReturnMetrics.m) | Mean return, volatility, Sharpe ratio, maximum drawdown, information ratio and VaR from portfolio values | 🚧 |
 | [`HeatRiskReturnMap`](HeatRiskReturnMap.m) | Heatmap table comparing the risk-return metrics of several portfolios; each metric is colored from best (green) to worst (red) | ✅ |

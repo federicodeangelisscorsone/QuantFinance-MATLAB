@@ -22,7 +22,8 @@
 % Backtesting and evaluation.
 %   AssetReturnsBetweenDatesArray     - Return of each asset within each holding period.
 %   CumulativeInvestment              - Value of a portfolio over time from weights and holding-period returns (work in progress).
-%   PortfolioWeightsMetrics           - Concentration indices of the portfolio weights at each rebalancing date.
+%   PortfolioWeightsMetrics           - Concentration indices of the portfolio weights and Euclidean distance between consecutive weights.
+%   PlotWeightsMetrics                - Plots the weights metrics of several portfolios over time (work in progress).
 %   PortfolioRiskReturnMetrics        - Mean, volatility, Sharpe, max drawdown, information ratio and VaR from portfolio values (work in progress).
 %   HeatRiskReturnMap                 - Heatmap table comparing the risk-return metrics of several portfolios (green = best, red = worst).
 %

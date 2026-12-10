@@ -1,4 +1,4 @@
-function htmp = HeatRiskReturnMap(MetricsArray, NamesArray)
+function htmp = HeatRiskReturnMap(MetricsArray, PortfolioNames)
 % "HeatRiskReturnMap" builds a colored table (heatmap) of the
 % "Portfolio Risk Return Metrics" for different portfolios.
 % Each column is colored on its own scale: green = best, red = worst.
@@ -8,7 +8,7 @@ function htmp = HeatRiskReturnMap(MetricsArray, NamesArray)
 %   Each table is the output of "PortfolioRiskReturnMetrics.m" and must be
 %   1xM, one column per metric (e.g. Mu Sigma SharpeRatio MaxDD InfoRatio VaR).
 %   Colors follow the column NAMES, so the column order does not matter.
-% > NamesArray = 1xK string array with the name of each strategy.
+% > PortfolioNames = 1xK string array with the name of each strategy.
 %   Names are read as LaTeX, e.g. "Convex Return $\phi=0.5$" (use double quotes).
 %
 % OUTPUT:
@@ -16,7 +16,7 @@ function htmp = HeatRiskReturnMap(MetricsArray, NamesArray)
 
 arguments (Input)
     MetricsArray cell
-    NamesArray string
+    PortfolioNames string
 end
 arguments (Output)
     htmp table
@@ -25,7 +25,7 @@ end
 % --- Creating the table with all the results as output
 % Stack the K one-row tables into a single KxM table
 htmp = vertcat(MetricsArray{:}); % from a cell array to a single table
-htmp.Properties.RowNames = cellstr(NamesArray); % name of each row of the table
+htmp.Properties.RowNames = cellstr(PortfolioNames); % name of each row of the table
 
 % --- Extracting values out of a table
 data = htmp{:,:}; % Extracting the contents of the table
