@@ -18,13 +18,13 @@
 %   PortfolioMarkowitz2               - Mean-variance portfolio with a fixed risk aversion (max mu'x - lambda x'Sigma x).
 %   PortfolioConvexReturnCombination  - Efficient-frontier point with a convex combination of two return definitions (e.g. momentum and value).
 %   PortfolioConvexReturnCombination2 - Fixed risk-aversion portfolio with a convex combination of two return definitions.
-%   PortfolioMaxSharpe                - Long-only, fully invested maximum Sharpe ratio portfolio (work in progress).
+%   PortfolioMaxSharpe                - Long-only, fully invested maximum Sharpe ratio portfolio.
 %
 % Backtesting and evaluation.
 %   AssetReturnsBetweenDatesArray     - Return of each asset within each holding period.
 %   CumulativeInvestment              - Value of a portfolio over time from weights and holding-period returns (work in progress).
 %   PortfolioWeightsMetrics           - Concentration indices of the portfolio weights and Euclidean distance between consecutive weights.
-%   PlotWeightsMetrics                - Plots the weights metrics of several portfolios over time (work in progress).
+%   PlotWeightsMetrics                - Plots the weights metrics of several portfolios over time (original and smoothed).
 %   PortfolioRiskReturnMetrics        - Mean, volatility, Sharpe, max drawdown, information ratio and VaR from portfolio values (work in progress).
 %   HeatRiskReturnMap                 - Heatmap table comparing the risk-return metrics of several portfolios (green = best, red = worst).
 %

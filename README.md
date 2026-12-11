@@ -45,7 +45,7 @@ The full documentation of each function is in its help text: type `help Function
 | [`PortfolioMarkowitz2`](PortfolioMarkowitz2.m) | $`\max_x \; \mu^\top x - \lambda \, x^\top \Sigma x`$ (fixed risk aversion) | $`\mathbf{1}^\top x = 1`$, $`\;x_{\min} \le x_i \le x_{\max}`$ | ✅ |
 | [`PortfolioConvexReturnCombination`](PortfolioConvexReturnCombination.m) | $`\min_x \; x^\top \Sigma x`$ for a target return $`m^\top x = \bar r_k`$, with $`m = \phi\,z(\mu) + (1-\phi)\,z(\bar f)`$ (e.g. momentum and value) | $`\mathbf{1}^\top x = 1`$, $`\;x_{\min} \le x_i \le x_{\max}`$ | ✅ |
 | [`PortfolioConvexReturnCombination2`](PortfolioConvexReturnCombination2.m) | $`\max_x \; m^\top x - \lambda \, x^\top \Sigma x`$, with $`m = \phi\,\mu + (1-\phi)\,\bar f`$ | $`\mathbf{1}^\top x = 1`$, $`\;x_{\min} \le x_i \le x_{\max}`$ | ✅ |
-| [`PortfolioMaxSharpe`](PortfolioMaxSharpe.m) | Maximum Sharpe ratio portfolio: $`\max_x \; (\mu^\top x - r_f) / \sqrt{x^\top \Sigma x}`$ | $`\mathbf{1}^\top x = 1`$, $`\;x_i \ge 0`$ | 🚧 |
+| [`PortfolioMaxSharpe`](PortfolioMaxSharpe.m) | Maximum Sharpe ratio portfolio: $`\max_x \; (\mu^\top x - r_f) / \sqrt{x^\top \Sigma x}`$ | $`\mathbf{1}^\top x = 1`$, $`\;x_i \ge 0`$ | ✅ |
 | [`riskBudgetingPortfolio`](https://www.mathworks.com/help/finance/riskbudgetingportfolio.html) | Risk budgeting: weights such that each asset's share of portfolio risk equals its budget, $`x_i (\Sigma x)_i / (x^\top \Sigma x) = b_i`$ (equal budgets give risk parity) | $`\mathbf{1}^\top x = 1`$, $`\;x_i \ge 0`$ | 🔗 |
 
 `riskBudgetingPortfolio` is a MATLAB function (Financial Toolbox), not mine. I list it because its structure (inputs, constraints, output weights) is similar to the functions I write, so it can be used in the same scripts.
@@ -59,6 +59,6 @@ $`x`$ = portfolio weights, $`\mu`$ and $`\Sigma`$ = sample mean and covariance o
 | [`AssetReturnsBetweenDatesArray`](AssetReturnsBetweenDatesArray.m) | Return of each asset within each holding period | ✅ |
 | [`CumulativeInvestment`](CumulativeInvestment.m) | Value of a portfolio over time from its weights and the asset returns in each holding period, with an optional plot | 🚧 |
 | [`PortfolioWeightsMetrics`](PortfolioWeightsMetrics.m) | Concentration indices (Gini, CR, normalized HH, Hannah-Kay, Hall-Tideman) of the portfolio weights at each rebalancing date, and the Euclidean distance between consecutive weights (rebalancing) | ✅ |
-| [`PlotWeightsMetrics`](PlotWeightsMetrics.m) | Plots the Gini index, concentration ratio, normalized HH and Euclidean distance of several portfolios over time (2-by-2 figure, shared legend) | 🚧 |
+| [`PlotWeightsMetrics`](PlotWeightsMetrics.m) | Plots the Gini index, concentration ratio, normalized HH and Euclidean distance of several portfolios over time (2-by-2 layout): one figure with the original values and one smoothed with a moving average | ✅ |
 | [`PortfolioRiskReturnMetrics`](PortfolioRiskReturnMetrics.m) | Mean return, volatility, Sharpe ratio, maximum drawdown, information ratio and VaR from portfolio values | 🚧 |
 | [`HeatRiskReturnMap`](HeatRiskReturnMap.m) | Heatmap table comparing the risk-return metrics of several portfolios; each metric is colored from best (green) to worst (red) | ✅ |
