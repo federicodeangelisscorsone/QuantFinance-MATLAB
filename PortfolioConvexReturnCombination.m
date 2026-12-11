@@ -78,7 +78,7 @@ mu_rr = mean(rr).*252; % annualized (no effect after the z-score)
 mu_obj = FinancialRatio.Variables; % extract the variables
 mu_obj = mean(mu_obj);
 
-% ---- 5) Standardization and objective return vector M ----
+% ---- 5) Standardization and return vector M ----
 z_rr  = (mu_rr  - mean(mu_rr)) ./ std(mu_rr);   % standardized mean returns
 z_obj = (mu_obj - mean(mu_obj)) ./ std(mu_obj); % standardized financial ratio
 M = phi.*z_rr+(1-phi).*z_obj; % convex combination

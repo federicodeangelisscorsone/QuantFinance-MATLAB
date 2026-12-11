@@ -39,9 +39,17 @@ end
 % Rounding to p decimal places
 p = 4;
 
+% Total Return
+TotalReturn = V(end)/V(1) -1;
+TotalReturn = round(TotalReturn,1);
+
 % Average Mu and Standard Deviation of the portfolio returns
 Mu = round(mean(tick2ret(V)),p);
 Sigma = round(std(tick2ret(V)),p);
+
+% CAGR
+NumberOfCheckpoints = height(V);
+CAGR = ((V(end)/V(1))^(1/NumberOfCheckpoints))-1;
 
 % Sharpe Ratio
 SharpeRatio = round(Mu/Sigma,p);
@@ -57,10 +65,10 @@ InfoRatio = inforatio(tick2ret(V),Benchmark);
 InfoRatio = round(InfoRatio,p);
 
 % Value-at-Risk
-ConfLevel = 0.05;
-VaR = valueAtRisk("empirical",0.95,InputData=tick2ret(V)');
+ConfLevel = 0.95;
+VaR = valueAtRisk("empirical",ConfLevel,InputData=tick2ret(V)');
 VaR = round(VaR,p);
 
-Metrics = table(Mu, Sigma, SharpeRatio, MaxDD, InfoRatio, VaR, ...
-    'VariableNames', {'Mu','Sigma','SharpeRatio','MaxDD','InfoRatio','VaR'});
+Metrics = table(TotalReturn, Mu, CAGR, Sigma, SharpeRatio, MaxDD, InfoRatio, VaR, ...
+    'VariableNames', {'TotalReturn','Mu', 'CAGR','Sigma','SharpeRatio','MaxDD','InfoRatio','VaR'});
 end

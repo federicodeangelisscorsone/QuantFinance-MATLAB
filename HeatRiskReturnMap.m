@@ -46,7 +46,7 @@ for j = 1:NumberOfMetrics
     % We extract the metric j for every portfolio
     x = data(:, j);
     switch colLabels{j}
-        case {'Mu', 'SharpeRatio', 'InfoRatio'}
+        case {'TotalReturn', 'Mu', 'CAGR', 'SharpeRatio','InfoRatio'}
             % Higher is better: the maximum is the benchmark
             best = max(x);
             worst = min(x);
@@ -109,13 +109,30 @@ ax = axes('Units', 'pixels', 'Position', [10, 10, NumberOfMetrics*cellW, NumberO
 image(rgb); % 
 hold on
 
+% TeX names for the column headers (display only: colLabels stays unchanged
+% because the switch and pctCols use the original names).
+% \newline puts the header on two lines.
+colDisplay = colLabels; % start from the original names
+for j = 1:NumberOfMetrics
+    switch colLabels{j}
+        case 'TotalReturn', colDisplay{j} = 'Total\newlineReturn';
+        case 'Mu',          colDisplay{j} = '\mu';
+        case 'Sigma',       colDisplay{j} = '\sigma';
+        case 'SharpeRatio', colDisplay{j} = 'Sharpe\newlineRatio';
+        case 'MaxDD',       colDisplay{j} = 'Max\newlineDD';
+        case 'InfoRatio',   colDisplay{j} = 'Info\newlineRatio';
+    end
+end
+
 % Labels: column names on top, strategy names on the left.
 % Labels are read as LaTeX, so NamesArray can contain e.g. "$ math stuff here$"
 % this is useful for setting properties of a graphic object. The goal is to
 % modify the "ax" object created before.
-set(ax, 'XTick', 1:NumberOfMetrics, 'XTickLabel', colLabels, 'YTick', 1:NumberOfPortfolios, ...
+set(ax, 'XTick', 1:NumberOfMetrics, 'XTickLabel', colDisplay, 'YTick', 1:NumberOfPortfolios, ...
     'YTickLabel', rowLabels, 'XAxisLocation', 'top', 'TickLength', [0 0], ...
-    'TickLabelInterpreter', 'latex', 'FontSize', 12); 
+    'FontSize', 12, 'XTickLabelRotation', 0);
+ax.YAxis.TickLabelInterpreter = 'latex'; % strategy names: LaTeX (e.g. $\phi=0$)
+ax.XAxis.TickLabelInterpreter = 'tex';   % metric names: TeX (allows \newline)
 
 % Measure the space taken by the labels and resize so nothing is cut off
 drawnow;                              % let MATLAB draw and measure the labels
@@ -132,7 +149,8 @@ for y = 0.5:1:NumberOfPortfolios+0.5
 end
 
 % Metrics shown as percentages (stored as decimals: 0.05 -> 5.000%)
-pctCols = {'Mu', 'Sigma', 'MaxDD', 'VaR'};
+pctCols = {'Mu','CAGR', 'Sigma', 'MaxDD', 'VaR'};
+totretCols = {'TotalReturn'};
 
 % Write the value inside each cell ('-' if missing)
 for i = 1:NumberOfPortfolios % for each portfolio
@@ -142,6 +160,8 @@ for i = 1:NumberOfPortfolios % for each portfolio
             str = '-';
         elseif ismember(colLabels{j}, pctCols) % we select the ones with the percentage
             str = sprintf('%.3f%%', 100 * data(i, j));   % percentage. HERE it multiplies by 100
+        elseif ismember(colLabels{j}, totretCols) % This is for the Total Return
+            str = sprintf('%.0f%%', 100 * data(i, j));
         else
             str = sprintf('%.3f', data(i, j));            % plain number
         end

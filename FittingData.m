@@ -33,7 +33,7 @@ timetable1 = convertvars(timetable1,variable_of_interest,"categorical");
 % extracting the single name of the variables
 tickers = unique(timetable1(:,variable_of_interest).Variables);
 % creating and empty timetable
-tmtbl = timetable(unique(timetable1.public_date));
+tmtbl = timetable(unique(timetable1.Properties.RowTimes));
 
 for k = 1:length(tickers)
     var_single = timetable1(timetable1(:,variable_of_interest).Variables == tickers(k), :);

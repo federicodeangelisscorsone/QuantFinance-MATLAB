@@ -71,8 +71,10 @@ mu_rr = mean(rr).*252;
 mu_obj = FinancialRatio.Variables; % extract the variables
 mu_obj = mean(mu_obj);
 
-% ---- 5) Objective return vector M ----
-M = phi.*mu_rr+(1-phi).*mu_obj;
+% ---- 5) Standardization and return vector M ----
+z_rr  = (mu_rr  - mean(mu_rr)) ./ std(mu_rr);   % standardized mean returns
+z_obj = (mu_obj - mean(mu_obj)) ./ std(mu_obj); % standardized financial ratio
+M = phi.*z_rr+(1-phi).*z_obj; % convex combination
 
 % ---- 6) Linear constraints ----
 % Full investment constraint
