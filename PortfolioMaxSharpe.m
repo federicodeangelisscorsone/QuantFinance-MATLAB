@@ -9,7 +9,10 @@ function X = PortfolioMaxSharpe(Prices, RiskFreeRate)
 % OUTPUT:
 %   X - n-by-1 vector of optimal portfolio weights.
 %
-% Simplified from:
+% This function is heavily based on the MATLAB function
+% "estimateMaxSharpeRatio" of the Portfolio object (Financial Toolbox):
+% https://it.mathworks.com/help/finance/portfolio.estimatemaxsharperatio.html
+% See also the MATLAB example:
 % https://it.mathworks.com/help/finance/efficient-portfolio-that-maximizes-sharpe-ratio.html
 % Requires Financial Toolbox and Optimization Toolbox.
 
